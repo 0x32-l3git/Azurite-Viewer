@@ -1,0 +1,23 @@
+.git
+.github
+.gitignore
+
+# Environment and logs
+.env
+.env.*
+*.log
+
+# Python cache
+__pycache__
+**/__pycache__
+*.py[cod]
+
+# Frontend local build/deps
+frontend/node_modules
+frontend/dist
+
+# Local editor/system files
+.DS_Store
+.idea
+.vscode
+

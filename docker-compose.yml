@@ -1,0 +1,14 @@
+services:
+  app:
+    # Build the combined frontend/backend image using the root Dockerfile.
+    build: .
+    # Provide a host alias so the container can reach the host Azurite service.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Pass through the required storage connection string for backend startup.
+    environment:
+      AZURE_STORAGE_CONNECTION_STRING: "${AZURE_STORAGE_CONNECTION_STRING}"
+    # Map nginx:80 and uvicorn:8000 to host ports for local access.
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
